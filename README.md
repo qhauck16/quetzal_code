@@ -19,7 +19,6 @@ layout is the map of every file the figures read.
 | `benchmarking/` | Quetzal vs LeafCutter (Fig. 1b) | 4 |
 | `gist/` | GIST cohort (HRA005970), Fig. 4f | 4 |
 | `figures/` | figure code; each `figure<N>/compose.R`, `supplementary/build_all.sh` | 5 |
-| `zenodo/` | builds the data deposit described in the paper's Data availability (flashier fit, GSP score/loading tables, all `leafcutter_ds` output) | 6 |
 
 Figure scripts locate this directory by walking up to the marker file
 `.quetzal_root` and build paths as `file.path(QROOT, "<folder>/<file>")`, so run
