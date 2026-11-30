@@ -17,4 +17,3 @@ cluster_loglr	LeafCutter cluster log-likelihood ratio
 cluster_df	LeafCutter cluster degrees of freedom
 cluster_p	LeafCutter cluster p-value
 cluster_p_adjusted	Benjamini-Hochberg adjusted cluster p-value (all junctions here have <= 0.05)
-in_text_count	TRUE for the GSP #13 alt 3′ ss 1-27 nt downstream of the MANE 3′ ss; their genes are the 80 COSMIC Tier 1 genes in the text
