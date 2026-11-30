@@ -23,8 +23,16 @@ splicing results underlying Figs. 2–4". Requested 2026-11-30. Uploading to Zen
 - The sample lists for every run are Supplementary Table 4
   (figures/supplementary/tables/build_table_diff_splicing_samples.R), referenced from the README.
 
+- **Per-gene fits** are added by a separate script, build_deposit_fits.R (+ .sbatch), so the
+  flashier/LeafCutter part need not be rebuilt. It keeps the 6,895 genes that contribute a
+  junction group to flashier, taken from the junction-group names (no fit has to be opened), fits
+  only (no dat.tsv), one uncompressed tar per chromosome (RDS is already compressed; Zenodo handles
+  few large files better than ~7,000 small ones). Quinn preferred these over all 8,209 genes that
+  passed the coverage cut-off (the extra ~1,300 contribute nothing to the GSPs).
+
 ## User preferences
-- Quinn chose: flashier object + all leafcutter_ds outputs including the control runs.
+- Quinn chose: flashier object + all leafcutter_ds outputs including the control runs; then
+  (2026-11-30) the genome-wide per-gene fits of the 6,895 flashier genes, fits only.
 
 ## Input/output
 - In: `quetzal_runs/genome_wide/softimpute_flash_300_qc_filtered.RDS`,
