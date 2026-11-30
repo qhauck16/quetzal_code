@@ -41,7 +41,7 @@ e_dist <- fact10 %>%
 # neither is letterboxed by the other's aspect ratio.
 # ------------------------------------------------------------------
 E_PIE_BOX <- c(left = 0.025, bottom = 0.52, right = 0.290, top = 1.05)
-E_LEG_BOX <- c(left = 0.560, bottom = 0.56, right = 0.960, top = 1.03)
+E_LEG_BOX <- c(left = 0.530, bottom = 0.56, right = 0.800, top = 1.03)
 
 # Pie drawn in CARTESIAN coords (geom_polygon wedges + coord_equal)
 # rather than coord_polar: polar coords give no control over where an

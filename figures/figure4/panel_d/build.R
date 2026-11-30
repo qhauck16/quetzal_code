@@ -62,7 +62,7 @@ panel_d <- panel_cached("d", local({
           axis.ticks   = element_blank(),
           axis.text    = element_blank(),
           panel.border = element_blank(),
-          plot.margin  = margin(4, 6, 4, 4, "pt"))
+          plot.margin  = margin(4, 6, 10, 4, "pt"))   # bottom: keeps "N = " clear of the row below
 
   wrap_elements(full =
     frame +
