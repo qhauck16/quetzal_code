@@ -45,3 +45,6 @@ make_links.sh
 !figures/supplementary/tables/*_columns.tsv
 !figures/supplementary/out/tables/*.xlsx
 
+
+# Data-deposit tooling: local only, not part of the code release
+zenodo/
