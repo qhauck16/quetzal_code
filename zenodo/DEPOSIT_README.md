@@ -3,6 +3,14 @@
 Data for "C* spliceosome interface mutations and YLPM1 loss drive aberrant splicing in cancer".
 Code: https://github.com/qhauck16/Quetzal (v0.1.1) and the analysis repository archived with this record.
 
+Files in this record (Zenodo stores files flat; the sections below describe each group):
+
+| File | Section |
+|---|---|
+| `softimpute_flash_300_qc_filtered.RDS`, `gsp_sample_scores.tsv.gz`, `gsp_junction_group_loadings.tsv.gz` | flashier |
+| `genome_wide_fits_genes.tsv`, `genome_wide_fits_chr<N>.tar` | genome_wide_fits |
+| `leafcutter_ds.tar` (unpacks to `leafcutter_ds/<run>/...`) | leafcutter_ds |
+
 ## flashier/ — genome-wide splicing programs (GSPs)
 
 | File | Contents |
@@ -16,8 +24,8 @@ Code: https://github.com/qhauck16/Quetzal (v0.1.1) and the analysis repository a
 The genome-wide gene-level fits (Quetzal v0.1.1, fastTopics 0.6.192; up to k = 32 per gene) for the 6,895
 genes that contribute at least one junction group to the flashier input, i.e. every gene behind a GSP.
 
-- `genes.tsv`: gene, chromosome (hg38), and the factors of that gene used as flashier junction groups.
-- `chr<N>.tar`: `<gene>/res.RDS` for each listed gene on that chromosome, a fastTopics Poisson NMF fit.
+- `genome_wide_fits_genes.tsv`: gene, chromosome (hg38), and the factors of that gene used as flashier junction groups.
+- `genome_wide_fits_chr<N>.tar`: `<gene>/res.RDS` for each listed gene on that chromosome, a fastTopics Poisson NMF fit.
   Rows of `F` are junctions named `start-end` (hg38 coordinates on the gene's chromosome, as in the
   Snaptron tcgav2 index); rows of `L` are sample `rail_id`s; columns are factors `k1`, `k2`, ....
   Junction group `<gene>.k<j>` in `flashier/gsp_junction_group_loadings.tsv.gz` is factor `k<j>` of that

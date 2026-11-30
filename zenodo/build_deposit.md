@@ -46,3 +46,14 @@ results/<run>/leafcutter_ds_*.txt ─────┤                └──►
 control_results/<run>/leafcutter_ds_*.txt ┘             └──► leafcutter_ds/<run>_null/*.txt.gz
 DEPOSIT_README.md ─────────────────────────────────────────► README.md
 ```
+
+## Upload (upload_to_zenodo.sh)
+- `ZENODO_TOKEN_FILE=~/zenodo_token.txt bash zenodo/upload_to_zenodo.sh [deposition_id]` on a LOGIN
+  node. Creates (or resumes) a DRAFT and uploads every file via the bucket API, checking Zenodo's
+  md5 against the local file. It never publishes: metadata + Publish are done by hand in the web UI.
+- Zenodo files are flat, so names are flattened (`genome_wide_fits_chr<N>.tar`,
+  `genome_wide_fits_genes.tsv`) and `leafcutter_ds/` is shipped as `leafcutter_ds.tar`
+  (`tar -cf leafcutter_ds.tar leafcutter_ds` in the deposit folder; not yet done by build_deposit.R).
+- Draft id + bucket are cached in `zenodo_deposit/.zenodo_state`; re-running skips files already
+  uploaded with a matching md5. First draft: deposition 24697113 (2026-11-30).
+- The token is only ever sent as an Authorization header; never print it.
