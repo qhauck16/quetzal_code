@@ -55,7 +55,7 @@ panel_d <- panel_cached("d", local({
     labs(title = paste0("LeafCutter results show upregulation\n",
                         "of both alt 3'ss and 5'ss"),
          x = NULL, y = NULL) +
-    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE) +
+    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE, clip = "off") +
     theme_publication() +
     theme(plot.title   = element_text(hjust = 0.5),
           axis.line    = element_blank(),
@@ -68,7 +68,9 @@ panel_d <- panel_cached("d", local({
     frame +
       # Centred under the pie (whose inset spans x 0.02-0.66) so it is
       # not read as belonging to the neighbouring colourbar.
-      annotate("text", x = 0.34, y = 0.0, hjust = 0.5, vjust = 0,
+      # y > 0 and clip = "off": round digits overshoot the baseline, and a
+      # baseline ON the panel edge got the bottom of the 0 clipped.
+      annotate("text", x = 0.34, y = 0.015, hjust = 0.5, vjust = 0,
                label = paste0("N = ", nrow(df)),
                size = SIZE_BASE * 0.85 / .pt, family = FONT_FAMILY,
                color = "grey25") +
