@@ -19,8 +19,18 @@ layout is the map of every file the figures read.
 | `benchmarking/` | Quetzal vs LeafCutter (Fig. 1b) | 4 |
 | `gist/` | GIST cohort (HRA005970), Fig. 4f | 4 |
 | `figures/` | figure code; each `figure<N>/compose.R`, `supplementary/build_all.sh` | 5 |
+| `zenodo/` | builds the Zenodo data deposit (flashier fit, GSP score/loading tables, all `leafcutter_ds` output) | 6 |
 
 Figure scripts locate this directory by walking up to the marker file
 `.quetzal_root` and build paths as `file.path(QROOT, "<folder>/<file>")`, so run
-them from inside it. The analysis pipelines use paths relative to their own folder. Several steps need controlled-access TCGA data (GDC/dbGaP); their
-outputs are deposited instead.
+them from inside it. The analysis pipelines use paths relative to their own folder.
+
+This repository holds code only; no data or outputs are included. Two steps need
+controlled-access TCGA data (GDC/dbGaP): the GSP differential-splicing runs
+(`leafcutter_analyses/diff_splicing/`, from RNA-seq BAMs) and the mutation
+re-calling (`mutation_recalling/`, from WXS and RNA-seq BAMs). Without that access,
+use their published results instead: the `leafcutter_ds` output of every
+differential-splicing run is in the Zenodo record
+(https://doi.org/10.5281/zenodo.XXXXXXX, built by `zenodo/build_deposit.R`), which also
+holds the genome-wide flashier fit; the samples in each run are Supplementary
+Table 4 and the re-called mutations Supplementary Table 2.
