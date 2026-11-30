@@ -1,0 +1,18 @@
+sheet	Run label (one sheet per run): <GSP gene> <test>v<control>; "null" = the matched control-only run of the same size
+comparison	LeafCutter comparison: <gene>_<n test>v<n control>; ylpm1_6v18 is the YLPM1 run used for the SVM junction set
+run_type	"GSP-high vs matched controls": top samples by GSP loading vs MatchIt-matched controls (loading < 1e-4). "control-only (null)": both groups drawn from low-loading samples (loading < 1e-4), cohort composition matched to the real run
+gsp	Genome-wide splicing program (flashier factor) the comparison is defined on: GSP #10 (SF3B1), #13 (NKAP), #30 (YLPM1)
+role	test or control group in the LeafCutter run
+rail_id	Snaptron/recount3 sample identifier
+tcga_barcode	TCGA aliquot barcode of the RNA-seq BAM analysed
+project	TCGA cohort
+gsp_loading	Sample loading on the GSP (flashier L, normalised so the highest-loading sample is 1)
+annotated_mutations	PanCanAtlas/GDC mutation calls in the GSP's genes, as used in the figures (GSP #10: SF3B1 and SUGP1; GSP #13: NKAP, PRPF8, FAM50A, SLU7; GSP #30: YLPM1 loss of function); blank = none
+recalled_wxs	Mutations found by targeted re-calling on paired tumor-normal WXS (Methods, Additional mutation calling; Supplementary Table 2); blank = none or not re-called
+recalled_rnaseq	Mutations found by targeted re-calling on tumor RNA-seq; blank = none or not re-called
+mean_read_length	Mean mapped read length (bp), a MatchIt matching covariate
+ffpe	FFPE status, a MatchIt matching covariate
+download_source	"planned": in the planned download pool; "earlier": BAM from an earlier download, matched from the on-disk pool
+gdc_file_id	GDC file UUID of the RNA-seq BAM (blank for 26 samples used only in null runs whose GDC file was not recorded)
+gdc_filename	GDC file name of the RNA-seq BAM
+md5	md5 of the BAM, where recorded

@@ -1,0 +1,40 @@
+# build_deposit.R
+
+## Purpose & context
+Stages the Zenodo record promised in the manuscript's Data availability: "Genome-wide splicing
+programs (their gene-level junction group loadings and per-sample scores) and the differential
+splicing results underlying Figs. 2–4". Requested 2026-11-30. Uploading to Zenodo is done by hand
+(needs the account owner's login); this only builds the folder.
+
+## Decision rationale
+- **RDS plus plain tables.** The flashier fit is the exact object every figure reads, so it goes in
+  as-is. L and F are also exported as gzipped TSVs so readers without R/flashier can use them.
+- **Same normalisation as the figures.** `flashier::ldf(type = "i")`: each GSP's sample scores max
+  at 1, scale D absorbed into F (as in figure2/scripts/build_cache_panel_b.R).
+- **Only `leafcutter_ds` output** (cluster_significance + effect_sizes) per run, as requested; not
+  the junction files or count tables (those contain controlled-access-derived per-sample counts).
+- **Null runs are included**, folder suffix `_null` (they live in diff_splicing/control_results/).
+- **Hard link, not copy,** for the 3.5 GB RDS (same /project2 filesystem); falls back to a copy.
+
+## Gotchas & warnings
+- Loading the RDS needs ~20 GB RAM: run via build_deposit.sbatch, not on a login node.
+- Output is outside the git repo (`../zenodo_deposit/`, or `$ZENODO_OUT`).
+- DEPOSIT_README.md is copied into the deposit as README.md; edit it there, then re-run.
+- The sample lists for every run are Supplementary Table 4
+  (figures/supplementary/tables/build_table_diff_splicing_samples.R), referenced from the README.
+
+## User preferences
+- Quinn chose: flashier object + all leafcutter_ds outputs including the control runs.
+
+## Input/output
+- In: `quetzal_runs/genome_wide/softimpute_flash_300_qc_filtered.RDS`,
+  `leafcutter_analyses/diff_splicing/{results,control_results}/<run>/leafcutter_ds_*.txt`.
+- Out: `zenodo_deposit/{flashier/, leafcutter_ds/<run>[_null]/, README.md}`.
+
+## File flow schematic
+```
+softimpute_flash_300_qc_filtered.RDS ──► build_deposit.R ──► flashier/{RDS, gsp_sample_scores, gsp_junction_group_loadings}.tsv.gz
+results/<run>/leafcutter_ds_*.txt ─────┤                └──► leafcutter_ds/<run>/*.txt.gz
+control_results/<run>/leafcutter_ds_*.txt ┘             └──► leafcutter_ds/<run>_null/*.txt.gz
+DEPOSIT_README.md ─────────────────────────────────────────► README.md
+```

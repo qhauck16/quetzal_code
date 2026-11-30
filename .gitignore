@@ -44,3 +44,6 @@ figures/logs/
 make_links.sh
 !figures/supplementary/tables/*_columns.tsv
 !figures/supplementary/out/tables/*.xlsx
+
+# Zenodo deposit README (staged into the deposit by build_deposit.R)
+!zenodo/DEPOSIT_README.md
